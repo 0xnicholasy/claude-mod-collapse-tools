@@ -5,9 +5,24 @@
     "typecheck": "tsc -p tsconfig.json",
     "validate": "claude plugin validate .claude/skills/collapse-tools",
     "test": "claude plugin test .claude/skills/collapse-tools",
-    "check": "npm run validate && npm run typecheck && npm run test"
+    "lint:rules": "node scripts/check-rules.mjs",
+    "check": "npm run validate && npm run typecheck && npm run lint:rules && npm run test"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
+  },
+  "codeRules": {
+    "baseline": {
+      "any-unknown": {
+        ".claude/skills/collapse-tools/hooks/accent.ts": 2,
+        ".claude/skills/collapse-tools/hooks/register.test.ts": 3,
+        ".claude/skills/collapse-tools/hooks/summarize.ts": 1,
+        ".claude/skills/collapse-tools/hooks/summary.ts": 3
+      },
+      "module-state": {}
+    },
+    "vendorSha256": {
+      "vendor/claude-code/claude-code.d.ts": "f0bc43ca90a825db27bb7bee05de410a905a3c77f8e5cd6187a8dc2a17564365"
+    }
   }
 }

@@ -144,7 +144,7 @@ npm install
 npm run check
 ```
 
-`npm run check` runs `validate` (`claude plugin validate`), `typecheck` (`tsc -p tsconfig.json`) and `test` (`claude plugin test`). Validate and test need the `claude` CLI and run locally only; CI runs typecheck.
+`npm run check` runs `validate` (`claude plugin validate`), `typecheck` (`tsc -p tsconfig.json`), `lint:rules` (`scripts/check-rules.mjs`, the shared code rules) and `test` (`claude plugin test`). Validate and test need the `claude` CLI and run locally only; CI runs typecheck and lint:rules.
 
 - Mod path: `.claude/skills/collapse-tools/` (manifest `.claude-plugin/plugin.json`, hooks in `hooks/`, state contract in `types/index.d.ts`). Bump the version in `plugin.json` for releases.
 - Hot reload: saving a file in the mod reloads the module in a running session. The default and per-call toggles survive because state lives in `$.state` atoms and not in module variables.
